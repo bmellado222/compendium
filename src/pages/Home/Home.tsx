@@ -43,7 +43,6 @@ export default function Home() {
                 <Header/>
             </section>
             <main className={styles.siteBody}>
-                <section className={styles.spacerTop}/>
                 <Banner/>
                 <section className={styles.projectsHeadline}>
                     <h1 className={styles.projectsTitle}>Projects</h1>
