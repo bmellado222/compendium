@@ -4,8 +4,8 @@ import Footer from "../../components/Footer/Footer";
 import Banner from "../../components/Banner/Banner";
 import Card from "../../components/Card/Card";
 //import Compendium from "../../components/Compendium/Compendium";
-import type { MouseEvent } from "react";
 import projectInformation from '../../assets/projectInformation.json';
+import { useEffect, useRef, useState } from "react";
 
 async function copyText(text: string): Promise<void> {
     try {
@@ -31,11 +31,22 @@ const images = import.meta.glob<string>('/src/assets/*', {
 const resolveImage = (path: string) => images[`/${path}`] ?? ''
 
 export default function Home() {
-    const handleCopy = (e: MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
-        const text = e.currentTarget.dataset.copy;
-        if (text) void copyText(text);
-    };
+
+    const [copied, setCopied] = useState(false);
+    const timer = useRef<number | undefined>(undefined);
+
+    useEffect(() => () => window.clearTimeout(timer.current), []); // cleanup on unmount
+
+    async function handleCopy(e: React.MouseEvent<HTMLAnchorElement>) {
+        e.preventDefault(); // stops href="#" from jumping to the top of the page
+        const text = e.currentTarget.dataset.copy ?? "";
+        await copyText(text);
+
+        setCopied(true);
+        window.clearTimeout(timer.current);            // restart timer on repeat clicks
+        timer.current = window.setTimeout(() => setCopied(false), 2000);
+    }
+
 
     return (
         <>
@@ -43,9 +54,8 @@ export default function Home() {
                 <Header/>
             </section>
             <main className={styles.siteBody}>
-                <section className={styles.spacerTop}/>
                 <Banner/>
-                <section className={styles.projectsHeadline}>
+                <section id="projects" className={styles.projectsHeadline}>
                     <h1 className={styles.projectsTitle}>Projects</h1>
                     <h1 className={styles.projectsTotal}>{projectInformation.length} curated records</h1>
                 </section>
@@ -63,7 +73,7 @@ export default function Home() {
                         />
                     ))}
                 </section>
-                <section className={styles.contact}>
+                <section id="contact-info" className={styles.contact}>
                     <h1 className={styles.contactTitle}>CONTACT</h1>
                     <nav className={styles.contactInfo}>
                         <a
@@ -74,14 +84,22 @@ export default function Home() {
                         >
                             bmellado222 [at] gmail (dot) com
                         </a>
-                        <a href="https://github.com/bmellado222" target="_blank" className={styles.btn}>Github: @bmellado222</a>
+
+                        <div
+                            role="status"
+                            aria-live="polite"
+                            className={`${styles.toast} ${copied ? styles.toastVisible : ""}`}
+                        >
+                            Email address copied to clipboard!
+                        </div>
+                        <a href="https://github.com/bmellado222" target="_blank" className={styles.btn}>Github:
+                            @bmellado222</a>
                         <a href="" className={styles.btn}>Back to Top</a>
                     </nav>
                 </section>
-                <section className={styles.spacerBottom}/>
             </main>
             <section className={styles.siteFooter}>
-            <Footer/>
+                <Footer/>
             </section>
         </>
     )

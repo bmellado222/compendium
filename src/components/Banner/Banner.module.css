@@ -1,12 +1,24 @@
 .bannerContent  {
+    box-sizing: border-box;
     max-width: var(--site-max-width);
     width: 100%;
     margin-inline: auto;
-    display: flex;
     align-items: flex-start;
-    padding-inline: 1rem;
+    padding-inline: .5rem;
     flex-direction: column;
     padding-bottom: 250px;
+
+    display: grid;
+    grid-template-columns: 1fr auto;   /* text | image */
+    grid-template-rows: repeat(4, auto);
+    column-gap: 2rem;
+    align-content: center;
+}
+
+.bannerTitle,
+.bannerOccupation,
+.bannerAboutMe {
+    grid-column: 1;
 }
 
 .bannerTitle {
@@ -15,7 +27,7 @@
     margin: 0;
     padding-bottom: 15px;
     @media (max-width: 1024px) {
-        font-size: 60px;
+        font-size: 50px;
     }
 }
 
@@ -30,7 +42,8 @@
 .bannerAboutMe {
     color: var(--color-text-banner);
     padding-bottom: 25px;
-    width: 600px;
+    width: 100%;
+    max-width: 600px;
 }
 
 .btn {
@@ -40,8 +53,42 @@
     font-weight: 600;
     padding: 4px 12px;
     border-radius: 4px;
+    grid-column: 1;
+    justify-self: start;
 
     &:hover {
         background: var(--color-section-highlight);
+    }
+}
+
+.myFace {
+    width: 256px;
+    height: 256px;
+    overflow: hidden;
+    border: 3px solid var(--color-border);
+    border-radius: 25%;
+
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+}
+
+.myFace img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 1280px) {
+    .bannerContent {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+    }
+
+    .myFace {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: center;
+        margin-top: 2rem;
     }
 }
