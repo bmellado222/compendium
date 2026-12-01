@@ -1,5 +1,13 @@
 import styles from "../Banner/Banner.module.css";
 
+const images = import.meta.glob<string>('/src/assets/*', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+})
+
+const resolveImage = (path: string) => images[`/${path}`] ?? ''
+
 export default function Banner() {
     return (
         <section className={styles.bannerContent}>
@@ -11,7 +19,9 @@ export default function Banner() {
                 including Java 17, Python 3.14, C#, JavaScript, React, and Spring Boot. I'm particularly interested in
                 building practical software solutions and exploring new technologies. </p>
             <a href="#projects" className={styles.btn}>Explore Projects</a>
-
+            <div className={styles.myFace}>
+                <img src={resolveImage("src/assets/personal.png")} alt="My Face"/>
+            </div>
         </section>
     )
 }
