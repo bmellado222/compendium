@@ -1,75 +1,32 @@
-# React + TypeScript + Vite
+# Portfolio Static Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This website was created with the intention of highlighting some of my accomplishments as an aspiring software engineer. This site is hosted statically with Github Pages and uses React + Vite + TSX to produce the frontend. Github Pages does not allow for full stack websites so this is all done entirely through a frontend app.
 
-Currently, two official plugins are available:
+## Acknowledgements
+>**/public**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Contains favicon image.
 
-## React Compiler
+>**/src/assets**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Houses all other images other than favicon image.
 
-## Expanding the ESLint configuration
+>**/src/components**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Contains all used site components like header, cards (I could've used tailwind but, I wanted to a make point that given the simplicity of this project that I would write it myself from scratch), and footer. (Not including an index panel because of the amount of projects displayed on this site)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+>**/src/pages**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Only includes single page (home) though, I think its good practice to have the page housed like this in case I ever need to add more.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+>**/src/styles**
 
-```
+Contains site-wide CSS in variables.css and global.css is primarily used to quickly format text before I modify it properly in its given component or page.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+>**/src/main.tsx**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Fires up App.tsx and imports all the css files inside the 'styles' directory.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+>**/src/App.tsx**
 
-```
+Only fires Home and does not use Routes because again, there was no need for a second page for this particular project.
