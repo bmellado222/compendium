@@ -12,27 +12,27 @@
     ]
   },
   {
-    "title": "Community Connectivity Orlando",
-    "subtitle": "Frontend Mobile App",
-    "description": "test",
-    "link": "test",
-    "image": "src/assets/cityOfOrlando.png",
+    "title": "News Trends",
+    "subtitle": "Data Visualization Dashboard",
+    "description": "This script was created with the intention of gathering data over a period of seven days from NewsAPI.org and determining the rise and fall of five news topics, which is then visualized in Power BI. The gathering of data is automated through the use of Windows Task Scheduler.",
+    "link": "https://github.com/bmellado222/news-api-project",
+    "image": "src/assets/news.png",
     "stack": [
-      "mySQL",
-      "React Native (js)",
-      "nodejs"
+      "Python",
+      "Power BI",
+      "Third-Party API"
     ]
   },
   {
-    "title": "Community Connectivity Orlando",
-    "subtitle": "Frontend Mobile App",
-    "description": "test",
-    "link": "test",
-    "image": "src/assets/cityOfOrlando.png",
+    "title": "Janken",
+    "subtitle": "Fullstack Website",
+    "description": "In this website, I would like users to have the ability to quickly find accurate information on a fighting game and its many characters, particularly in an easy to understand, accessible, and visually interesting UI format. Particularly it will focus around popular fighting games that lack tutorials and/or games that require a lot of resources in order to play functionally for new players and/or players that are looking to improve on their fundamentals of said fighting game.",
+    "link": "https://github.com/bmellado222/janken",
+    "image": "src/assets/punch.png",
     "stack": [
       "mySQL",
-      "React Native (js)",
-      "nodejs"
+      "React (js)",
+      "Spring Boot"
     ]
   }
 ]
